@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "erroridiprezzo",
+  "version": "0.2.0",
+  "description": "Deals and pricing errors from Italian online shops, with price history, cross-shop comparison, carts up to free shipping and price alerts.",
+  "author": { "name": "Errori Di Prezzo", "email": "info@erroridiprezzo.com", "url": "https://erroridiprezzo.it" },
+  "homepage": "https://erroridiprezzo.it/assistente",
+  "license": "MIT",
+  "keywords": ["deals", "price errors", "shopping", "italy", "price history", "free shipping"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Errori Di Prezzo",
+        "shortDescription": "Italian deals and price errors",
+        "longDescription": "Errori Di Prezzo tracks Italian online shops every day and highlights the deals that are really worth it, up to pricing errors. Search deals, see price history and the same product in other shops, build a cart that reaches free shipping, create price alerts. Every deal links to its page on erroridiprezzo.it. An Errori Di Prezzo account is required (sign in with Google, Apple or Telegram).",
+        "developerName": "Errori Di Prezzo",
+        "category": "Other",
+        "capabilities": [
+          "Search deals by product, brand, shop and price",
+          "Show pricing errors and today's best deals",
+          "Show price history and the same product in other shops",
+          "Build a cart that reaches free shipping",
+          "Create and manage price alerts"
+        ],
+        "websiteURL": "https://erroridiprezzo.it",
+        "supportURL": "https://erroridiprezzo.it/assistente",
+        "privacyPolicyURL": "https://erroridiprezzo.it/privacy",
+        "termsOfServiceURL": "https://erroridiprezzo.it/terms",
+        "defaultPrompt": [
+          "Ci sono errori di prezzo in questo momento?",
+          "Trova cuffie wireless in offerta sotto i 100 euro"
+        ],
+        "brandColor": "#D32F2F",
+        "logo": "assets/logo.png",
+        "composerIcon": "assets/logo.png"
+      }
+    }
+  }
+}

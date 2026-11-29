@@ -1,0 +1,11 @@
+{
+  "name": "erroridiprezzo",
+  "version": "0.2.0",
+  "description": "Deals and pricing errors from Italian online shops: search, price history, cross-shop comparison, carts up to free shipping and price alerts.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "erroridiprezzo": {
+      "httpUrl": "https://mcp.erroridiprezzo.it/"
+    }
+  }
+}

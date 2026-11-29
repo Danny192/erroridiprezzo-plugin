@@ -1,0 +1,12 @@
+{
+  "name": "erroridiprezzo-plugins",
+  "description": "Plugin ufficiali di Errori Di Prezzo",
+  "owner": { "name": "Errori Di Prezzo", "email": "info@erroridiprezzo.com" },
+  "plugins": [
+    {
+      "name": "erroridiprezzo",
+      "source": "./",
+      "description": "Collega Errori Di Prezzo al tuo assistente: offerte, errori di prezzo, storico, carrelli e avvisi"
+    }
+  ]
+}

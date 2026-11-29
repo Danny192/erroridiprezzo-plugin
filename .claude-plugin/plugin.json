@@ -1,0 +1,15 @@
+{
+  "name": "erroridiprezzo",
+  "displayName": "Errori Di Prezzo",
+  "version": "0.2.0",
+  "description": "Offerte ed errori di prezzo dei negozi online italiani dal tuo assistente: ricerca, storico dei prezzi, confronto fra negozi, carrelli fino alla spedizione gratuita e avvisi di prezzo",
+  "author": { "name": "Errori Di Prezzo", "email": "info@erroridiprezzo.com", "url": "https://erroridiprezzo.it" },
+  "homepage": "https://erroridiprezzo.it/assistente",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://erroridiprezzo.it/assistente",
+  "supportUrl": "https://erroridiprezzo.it/assistente",
+  "privacyPolicyUrl": "https://erroridiprezzo.it/privacy",
+  "termsOfServiceUrl": "https://erroridiprezzo.it/terms",
+  "keywords": ["offerte", "errori di prezzo", "prezzi", "shopping", "mcp"]
+}

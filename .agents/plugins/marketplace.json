@@ -1,0 +1,12 @@
+{
+  "name": "erroridiprezzo-plugins",
+  "interface": { "displayName": "ErroriDiPrezzo" },
+  "plugins": [
+    {
+      "name": "erroridiprezzo",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Shopping"
+    }
+  ]
+}
