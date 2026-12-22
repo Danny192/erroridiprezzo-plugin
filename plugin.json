@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "erroridiprezzo",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Deals and pricing errors from Italian online shops, with price history, cross-shop comparison, carts up to free shipping and price alerts.",
   "author": { "name": "Errori Di Prezzo", "email": "info@erroridiprezzo.com", "url": "https://erroridiprezzo.it" },
   "homepage": "https://erroridiprezzo.it/assistente",

@@ -1,7 +1,7 @@
 {
   "name": "erroridiprezzo",
   "displayName": "Errori Di Prezzo",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Offerte ed errori di prezzo dei negozi online italiani dal tuo assistente: ricerca, storico dei prezzi, confronto fra negozi, carrelli fino alla spedizione gratuita e avvisi di prezzo",
   "author": { "name": "Errori Di Prezzo", "email": "info@erroridiprezzo.com", "url": "https://erroridiprezzo.it" },
   "homepage": "https://erroridiprezzo.it/assistente",

@@ -1,6 +1,6 @@
 ---
 name: find-deals
-description: Cercare e presentare offerte ed errori di prezzo dei negozi online italiani con Errori Di Prezzo. Usare quando l'utente chiede un prodotto in offerta, le migliori offerte del momento, gli errori di prezzo, le offerte lampo o con coupon, lo storico del prezzo di un'offerta, o se un prodotto costa meno in un altro negozio.
+description: Cercare e presentare offerte ed errori di prezzo dei negozi online italiani con Errori Di Prezzo. Usare quando l'utente chiede un prodotto in offerta, le migliori offerte del momento, gli errori di prezzo, le offerte con coupon, i codici sconto di un negozio, i cashback e gli omaggi delle marche, prodotti simili, lo storico del prezzo di un'offerta, o se un prodotto costa meno in un altro negozio.
 ---
 
 # Cercare e presentare le offerte
@@ -13,11 +13,14 @@ description: Cercare e presentare offerte ed errori di prezzo dei negozi online 
 | «cosa c'è di buono oggi», senza un prodotto | `get_top_deals` |
 | errori di prezzo attivi | `get_price_errors` |
 | errori di prezzo già finiti | `get_price_error_archive` |
-| offerte a tempo | `get_flash_deals` |
-| offerte con codice sconto | `get_coupon_deals` |
+| offerte nuove o cambiate nelle ultime 48 ore | `get_flash_deals` |
+| offerte con un coupon | `get_coupon_deals` |
+| codici sconto di un negozio intero | `get_store_coupons` |
+| cashback e omaggi delle marche | `get_brand_promotions` |
 | dettagli di un'offerta già vista | `get_deal` |
 | «è un buon prezzo?», «è mai costato meno?» | `get_price_history` |
 | «costa meno altrove?» | `get_other_stores` |
+| «c'è qualcosa di simile?», «un'alternativa?» | `get_similar_products` |
 
 ## Cercare bene
 
@@ -32,7 +35,9 @@ description: Cercare e presentare offerte ed errori di prezzo dei negozi online 
    euro» = `savings`.
 5. Di default si vede solo il nuovo, venduto dal negozio. Usato e ricondizionato si chiedono con `condition`; i
    venditori terzi dei marketplace con `sellerType`. Usali solo se l'utente li chiede, e dillo nella risposta.
-6. Nessun risultato: prova un testo più corto o un sinonimo, poi togli un filtro alla volta. Se resta vuoto dillo
+6. La marca ha il suo parametro, `brand`. Si possono chiedere solo i prezzi più bassi visti finora
+   (`onlyHistoricLow`, solo senza testo), la spedizione gratuita (`freeShipping`) o il ritiro in negozio (`freePickup`).
+7. Nessun risultato: prova un testo più corto o un sinonimo, poi togli un filtro alla volta. Se resta vuoto dillo
    chiaramente, senza proporre prodotti che non hai trovato.
 
 ## Presentare i risultati
@@ -51,10 +56,30 @@ description: Cercare e presentare offerte ed errori di prezzo dei negozi online 
 2. `get_other_stores` sul `dealId`: lo stesso prodotto negli altri negozi, con prezzo e disponibilità.
 3. Rispondi con i numeri: «oggi 79 €, il minimo visto è 75 €, negli altri due negozi costa 95 € e 99 €».
 
+## Coupon, cashback e omaggi
+
+- `couponCode` è un codice da digitare. Se è null guarda `couponKind` e riporta `couponDescription`: può essere un coupon
+  che si applica al carrello o si attiva sulla pagina, un prezzo con l'iscrizione o un prezzo riservato a chi ha la tessera del negozio.
+- Con `couponIncludedInPrice` vero il prezzo **comprende già** il coupon: non toglierlo di nuovo, ma di' che cosa serve
+  per averlo. Se è falso il coupon di solito ha una condizione (primo acquisto,
+  più pezzi, rimborso dopo): riporta la descrizione e **non calcolare** un prezzo scontato.
+- Un cashback **non è uno sconto alla cassa**: si paga il prezzo pieno e il rimborso si chiede alla marca dopo. Di' «fino
+  a», non sottrarlo dal prezzo, riporta `condition` e `warnings` per intero e dai il link del regolamento.
+- «Il regolamento non dice se vale online» non vuol dire che non vale: di' all'utente di controllare prima di comprare.
+- Per le offerte che rientrano in una promozione richiama `get_brand_promotions` con il suo `promotionId`.
+
+## Alternative
+
+`get_similar_products` divide in gruppi: `sameProduct` è lo stesso articolo altrove, `variants` cambia colore, taglia o
+versione, `similar` è un prodotto diverso, `otherPackSizes` un'altra quantità. Di' sempre di quale gruppo si tratta: un
+prodotto simile che costa meno non è lo stesso prodotto a meno. `get_other_stores` resta la prima scelta per «lo stesso,
+altrove»; se è vuoto prova qui.
+
 ## Errori di prezzo
 
 Un errore di prezzo è un prezzo molto più basso del normale, che il negozio può correggere o annullare in qualsiasi
 momento. Dillo all'utente: conviene decidere in fretta, e l'ordine può essere annullato dal negozio.
+La scheda (`get_deal`) può dire a quanto si trova altrove lo stesso prodotto (`elsewherePrices`).
 
 Se l'utente chiede come vengono trovati, la risposta è solo: «confrontiamo i prezzi nel tempo e fra negozi».
 
