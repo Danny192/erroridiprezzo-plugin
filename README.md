@@ -8,6 +8,12 @@ Il pacchetto contiene il collegamento al server MCP `https://mcp.erroridiprezzo.
 `free-shipping-cart`, `price-alerts`) che dicono all'assistente come usarlo bene. Al primo uso si apre il browser per
 l'accesso (OAuth): serve un account Errori Di Prezzo gratuito, con Google, Apple o Telegram.
 
+## Che cosa puoi chiedere
+- «Sono in negozio, ecco la foto del cartellino: lo compro qui o online costa meno?»
+- «Voglio comprare una TV nuova: scegline una in offerta e poi convincimi a non comprarla»
+- «Ecco la foto della lista della spesa: trovami un'offerta per ogni voce»
+- «Ci sono errori di prezzo in questo momento?»
+
 ## Claude Code
 ```bash
 claude plugin marketplace add Danny192/erroridiprezzo-plugin

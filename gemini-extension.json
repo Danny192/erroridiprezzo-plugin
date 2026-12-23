@@ -1,6 +1,6 @@
 {
   "name": "erroridiprezzo",
-  "version": "0.3.0",
+  "version": "1.3.0",
   "description": "Deals and pricing errors from Italian online shops: search, price history, cross-shop comparison, carts up to free shipping and price alerts.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
